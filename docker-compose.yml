@@ -13,7 +13,7 @@ services:
         API_PORT: 8081  
         API_BASE: /imc #Endopint del controller del back (/sgu-api/)
     depends_on:
-      - nameall
+      - calculator
     
   calculator:
     container_name: imc-backend
