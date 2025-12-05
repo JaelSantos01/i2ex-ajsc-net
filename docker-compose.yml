@@ -1,0 +1,32 @@
+services:
+  imcform:
+    container_name: imc-cliente
+    image: client:v1.0.3
+    ports:
+      - "3000:80"
+    networks:
+      - i2ex-ajsc-net
+    build: 
+      context: ./imc-client
+      args:
+        API_HOST: localhost
+        API_PORT: 8081  
+        API_BASE: /imc #Endopint del controller del back (/sgu-api/)
+    depends_on:
+      - nameall
+    
+  calculator:
+    container_name: imc-backend
+    image: calculator:v1.0.3
+    build: 
+      context: ./backend
+    ports:
+      - "8081:8080"
+    networks:
+      - i2ex-ajsc-net
+
+# Aqui se configuran las redes donde se comunican los contenedores
+# docker network create --driver bridge i2ex-ajsc-net
+networks:
+  i2ex-ajsc-net:
+    external: true
